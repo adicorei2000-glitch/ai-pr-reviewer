@@ -123,6 +123,11 @@ def post_pr_comment(repo: str, pr_number: int, token: str, body: str) -> None:
             json={"body": comment_body},
             timeout=30,
         )
+    if not response.ok:
+        print(
+            f"GitHub API rejected the PR comment ({response.status_code}): {response.text}",
+            file=sys.stderr,
+        )
     response.raise_for_status()
 
 
