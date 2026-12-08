@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
       - name: Review pull request
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

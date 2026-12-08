@@ -25,15 +25,16 @@ GitHub tokeni avtomatik yaratiladi. Workflow `contents: read` va `pull-requests:
 
 1. PR ochilsa (`opened`), yangi commit kelsa (`synchronize`) yoki PR qayta ochilsa (`reopened`), workflow ishga tushadi.
 2. GitHub API PR’dagi o‘zgargan fayllar va patchlarni beradi.
-3. Patchi yo‘q binar yoki juda katta fayllar tashlab ketiladi. Tahlil matni 30 000 belgigacha cheklanadi.
-4. `gemini-3.1-flash-lite` modeli diffni buglar, mantiqiy xatolar, muhim chekka holatlar va xavfsizlik muammolari bo‘yicha o‘zbek tilida tekshiradi. Prompt arifmetik formulalarni, nol/manfiy qiymatlarni va chegaraviy holatlarni alohida tekshirishni so‘raydi.
-5. O‘zgargan qatorga aniq biriktiriladigan topilmalar PR diffida inline izoh bo‘lib chiqadi. Har birida jiddiylik va ishonch darajasi ko‘rsatiladi. Umumiy xulosa PR suhbatidagi `AI Code Review` izohida yangilanadi.
+3. Regression testlari review kodining diff/qator tahlili va natija formatini tekshiradi.
+4. Patchi yo‘q binar yoki juda katta fayllar tashlab ketiladi. Tahlil matni 30 000 belgigacha cheklanadi.
+5. `gemini-3.1-flash-lite` modeli diffni buglar, mantiqiy xatolar, muhim chekka holatlar va xavfsizlik muammolari bo‘yicha o‘zbek tilida tekshiradi. Prompt arifmetik formulalarni, nol/manfiy qiymatlarni va chegaraviy holatlarni alohida tekshirishni so‘raydi.
+6. O‘zgargan qatorga aniq biriktiriladigan topilmalar PR diffida inline izoh bo‘lib chiqadi. Har birida jiddiylik va ishonch darajasi ko‘rsatiladi. Umumiy xulosa PR suhbatidagi `AI Code Review` izohida yangilanadi.
 
 Workflow PR kodini ishga tushirmaydi; u faqat diffni oladi va modelga yuboradi. U PR’ni tasdiqlamaydi, rad etmaydi yoki birlashtirmaydi. AI ayrim xatolarni o‘tkazib yuborishi yoki noto‘g‘ri fikr berishi mumkin, shuning uchun kodni inson ham ko‘rib chiqishi kerak.
 
 ## Boshqa repoda ishlatish
 
-1. `review.py` va `.github/workflows/ai-code-review.yml` fayllarini shu yo‘llar bilan o‘z repo’ingizga ko‘chiring.
+1. `review.py`, `tests/` papkasi va `.github/workflows/ai-code-review.yml` faylini shu yo‘llar bilan o‘z repo’ingizga ko‘chiring.
 2. Mavjud `requirements.txt` ichiga `requests` va `google-genai` paketlarini qo‘shing. Agar fayl bo‘lmasa, ushbu repo’dagi `requirements.txt`ni ko‘chirishingiz mumkin.
 3. Repo sozlamalarida o‘zingizning `GEMINI_API_KEY` secret’ingizni yarating.
 4. GitHub Actions yoqilganini tekshirib, kichik sinov PR oching. **Actions** sahifasidagi run va PR’dagi izohni ko‘ring.

@@ -25,15 +25,16 @@ GitHub creates the workflow token automatically. The workflow uses `contents: re
 
 1. The workflow runs when a PR is opened (`opened`), receives a new commit (`synchronize`), or is reopened (`reopened`).
 2. The GitHub API provides the list of changed files and their patches.
-3. Files without patches, such as binary or very large files, are skipped. The submitted diff is capped at 30,000 characters.
-4. `gemini-3.1-flash-lite` reviews the diff for bugs, logic errors, important edge cases, and security issues, and responds in Uzbek. The prompt explicitly asks it to check arithmetic formulas, zero and negative values, and boundary cases.
-5. Findings tied to changed lines appear as inline PR review comments. Each includes severity and confidence. The overall summary is posted in the PR conversation and updated on later runs.
+3. Regression tests check the reviewer's diff parsing, line selection, and result formatting.
+4. Files without patches, such as binary or very large files, are skipped. The submitted diff is capped at 30,000 characters.
+5. `gemini-3.1-flash-lite` reviews the diff for bugs, logic errors, important edge cases, and security issues, and responds in Uzbek. The prompt explicitly asks it to check arithmetic formulas, zero and negative values, and boundary cases.
+6. Findings tied to changed lines appear as inline PR review comments. Each includes severity and confidence. The overall summary is posted in the PR conversation and updated on later runs.
 
 The workflow does not execute pull request code. It fetches the diff and sends it to the model for analysis. It does not approve, reject, or merge the PR. AI may miss bugs or report false positives, so a human should still review the code.
 
 ## Use it in another repository
 
-1. Copy `review.py` and `.github/workflows/ai-code-review.yml` into the same paths in your repository.
+1. Copy `review.py`, the `tests/` directory, and `.github/workflows/ai-code-review.yml` into the same paths in your repository.
 2. Add `requests` and `google-genai` to your existing `requirements.txt`. If you do not have one, copy this repository's file.
 3. Create your own `GEMINI_API_KEY` repository secret in Settings.
 4. Confirm GitHub Actions is enabled and open a small test PR. Check the Actions run and the comments on the PR.
