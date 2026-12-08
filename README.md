@@ -1,15 +1,15 @@
-# Claude AI PR Reviewer
+# Gemini AI PR Reviewer
 
-GitHub Actions workflow that reads pull request text patches, asks Claude to look for bugs, logic errors, edge cases, and security issues, then creates or updates one top-level PR comment in Uzbek. It uses Anthropic's Messages API.
+GitHub Actions workflow that reads pull request text patches, asks Gemini to look for bugs, logic errors, edge cases, and security issues, then creates or updates one top-level PR comment in Uzbek.
 
 ## Setup
 
-1. Create an API key in the [Anthropic Console](https://console.anthropic.com/settings/keys).
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-3. Add a secret named `ANTHROPIC_API_KEY` with the API key value. Do not put the key in source files.
+3. Add a secret named `GEMINI_API_KEY` with the key value. Do not put the key in source files.
 4. Open a pull request. The workflow runs for `opened`, `synchronize`, and `reopened` events.
 
-`ANTHROPIC_MODEL` is configurable in `.github/workflows/ai-code-review.yml`; this repository defaults to `claude-sonnet-5`. The GitHub-provided `GITHUB_TOKEN` is used only for reading PR files and writing the comment. Anthropic API usage and billing are managed separately from Claude chat subscriptions in the Anthropic Console.
+The default model is `gemini-3.1-flash-lite`, which Google currently lists with free input and output token pricing on the free tier. Free tier rate limits and model availability apply, and Google says requests may be used to improve its products. Check the project’s tier in Google AI Studio before running; projects with billing enabled may use paid-tier pricing. `GEMINI_MODEL` can be changed in `.github/workflows/ai-code-review.yml`.
 
 ## Notes
 
