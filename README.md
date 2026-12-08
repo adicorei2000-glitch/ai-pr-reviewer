@@ -2,6 +2,8 @@
 
 GitHub Actions workflow that reads pull request text patches, asks Gemini to look for bugs, logic errors, edge cases, and security issues, then creates or updates one top-level PR comment in Uzbek.
 
+O‘zbekcha foydalanish va sozlash qo‘llanmasi: [docs/USAGE_UZ.md](docs/USAGE_UZ.md).
+
 ## Setup
 
 1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
