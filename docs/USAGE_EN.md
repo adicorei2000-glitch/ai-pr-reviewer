@@ -17,6 +17,8 @@ In Google AI Studio, check your project and tier under **Dashboard → Projects*
 3. Set the secret name to `GEMINI_API_KEY`.
 4. Paste the Gemini API key from Google AI Studio and save it. Never put the key in source code or a PR comment.
 
+Each repository needs its own `GEMINI_API_KEY` secret. Enable GitHub Actions in the repository settings.
+
 GitHub creates the workflow token automatically. The workflow uses `contents: read` and `pull-requests: write`. The repository-wide default Actions token permission remains `read`.
 
 ## How it works
@@ -24,10 +26,17 @@ GitHub creates the workflow token automatically. The workflow uses `contents: re
 1. The workflow runs when a PR is opened (`opened`), receives a new commit (`synchronize`), or is reopened (`reopened`).
 2. The GitHub API provides the list of changed files and their patches.
 3. Files without patches, such as binary or very large files, are skipped. The submitted diff is capped at 30,000 characters.
-4. `gemini-3.1-flash-lite` reviews the diff for bugs, logic errors, important edge cases, and security issues, and responds in Uzbek.
-5. The result is posted to the PR’s `AI Code Review` comment. Later runs update that comment instead of creating another one.
+4. `gemini-3.1-flash-lite` reviews the diff for bugs, logic errors, important edge cases, and security issues, and responds in Uzbek. The prompt explicitly asks it to check arithmetic formulas, zero and negative values, and boundary cases.
+5. Findings tied to changed lines appear as inline PR review comments. Each includes severity and confidence. The overall summary is posted in the PR conversation and updated on later runs.
 
-The workflow does not execute pull request code. It fetches the diff and sends it to the model for analysis.
+The workflow does not execute pull request code. It fetches the diff and sends it to the model for analysis. It does not approve, reject, or merge the PR. AI may miss bugs or report false positives, so a human should still review the code.
+
+## Use it in another repository
+
+1. Copy `review.py` and `.github/workflows/ai-code-review.yml` into the same paths in your repository.
+2. Add `requests` and `google-genai` to your existing `requirements.txt`. If you do not have one, copy this repository's file.
+3. Create your own `GEMINI_API_KEY` repository secret in Settings.
+4. Confirm GitHub Actions is enabled and open a small test PR. Check the Actions run and the comments on the PR.
 
 ## Try it
 
@@ -51,5 +60,6 @@ Workflow file: [`.github/workflows/ai-code-review.yml`](../.github/workflows/ai-
 - Change the model through the `GEMINI_MODEL` value.
 - Change the diff limit through `MAX_DIFF_CHARS` in `review.py`.
 - Never commit `GEMINI_API_KEY` to a repository file.
+- Inline comments are posted only when the cited line appears as a changed line in the PR diff. Findings without a valid changed line are included in the summary instead.
 
 See Google’s [Gemini API pricing and Free tier information](https://ai.google.dev/gemini-api/docs/pricing) for current limits and data-use details.
