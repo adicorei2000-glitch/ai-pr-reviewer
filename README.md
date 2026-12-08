@@ -2,7 +2,7 @@
 
 GitHub Actions workflow that reads pull request text patches, asks Gemini to look for bugs, logic errors, edge cases, and security issues, then creates or updates one top-level PR comment in Uzbek.
 
-O‘zbekcha foydalanish va sozlash qo‘llanmasi: [docs/USAGE_UZ.md](docs/USAGE_UZ.md).
+Documentation: [O‘zbekcha qo‘llanma](docs/USAGE_UZ.md) · [English guide](docs/USAGE_EN.md).
 
 ## Setup
 
