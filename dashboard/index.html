@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">⌘</span><span>Review Studio<small>AI PR Reviewer</small></span></div>
+    <div class="nav-label">ISH MAYDONI</div>
+    <nav aria-label="Asosiy menyu">
+      <button class="nav active" data-page="overview"><span>◫</span> Umumiy ko‘rinish</button>
+      <button class="nav" data-page="repos"><span>▱</span> Repolar</button>
+      <button class="nav" data-page="history"><span>◷</span> Review tarixi</button>
+      <button class="nav" data-page="models"><span>✧</span> AI modellari</button>
+    </nav>
+    <div class="side-bottom"><span class="dot"></span> Mahalliy workspace</div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Workspace / <b id="crumb">Umumiy ko‘rinish</b></span><span class="avatar">RS</span></header>
+    <div class="content">
+      <div id="message" role="status" hidden></div>
+      <section class="page" id="overview">
+        <div class="eyebrow"><span class="dot"></span> REVIEW WORKSPACE</div>
+        <h1>Review boshqaruvi</h1>
+        <p class="lead">Repo oching, modelni tanlang va kodni tekshiring.</p>
+        <div class="metrics">
+          <article><span class="metric-icon violet">▱</span><small>Repolar</small><strong id="repo-count">0</strong></article>
+          <article><span class="metric-icon blue">◫</span><small>Review natijalari</small><strong id="review-count">0</strong></article>
+          <article><span class="metric-icon amber">✧</span><small>Ulangan provayderlar</small><strong id="provider-count">0</strong></article>
+        </div>
+        <div class="banner"><div><b>Kodni tekshirish</b><p>Repo ichidan faylni oching yoki oxirgi o‘zgarishlarni tanlang.</p></div><button class="primary" data-go="repos">Repolarni ochish →</button></div>
+        <div class="section-head"><div><h2>So‘nggi reviewlar</h2><p>Saqlangan tekshiruv natijalari.</p></div><button class="outline" data-go="history">Tarix →</button></div>
+        <div class="panel" id="recent"></div>
+      </section>
+      <section class="page" id="repos" hidden>
+        <div class="eyebrow">WORKSPACE</div><h1>Repolar</h1>
+        <p class="lead">GitHub’dan klonlang yoki kompyuterdagi Git papkasini oching.</p>
+        <div class="split">
+          <form class="panel form" id="open-form">
+            <h2>Mahalliy repo ochish</h2>
+            <label for="repo-path">Papka manzili</label><input id="repo-path" placeholder="/Users/…/my-project" required>
+            <div class="actions"><button type="button" class="outline" id="choose-folder">Papka tanlash</button><button class="primary">Ochish</button></div>
+          </form>
+          <form class="panel form" id="clone-form">
+            <h2>GitHub’dan klonlash</h2>
+            <label for="repo-url">Repo havolasi</label><input id="repo-url" type="url" placeholder="https://github.com/owner/repo" required>
+            <button class="primary">Klonlash</button>
+          </form>
+        </div>
+        <div class="section-head"><h2>Repolar ro‘yxati</h2></div>
+        <div class="panel" id="repo-list"></div>
+        <div class="section-head"><div><h2>Pull request tekshirish</h2><p>GitHub PR havolasi orqali o‘zgarishlarni oching.</p></div></div>
+        <form class="panel form" id="pr-form">
+          <label for="pr-url">Pull request havolasi</label><input id="pr-url" type="url" placeholder="https://github.com/owner/repo/pull/1" required>
+          <button class="primary">PR ni ochish</button>
+        </form>
+        <div class="panel form" id="pr-workspace" hidden>
+          <h2 id="pr-title"></h2>
+          <div class="actions"><button class="outline" id="view-pr">O‘zgarishlarni ko‘rish</button><button class="primary" id="review-pr">AI review</button></div>
+          <pre id="pr-view" hidden></pre>
+        </div>
+        <div id="workspace" hidden>
+          <div class="section-head"><div><h2 id="workspace-name"></h2><p id="workspace-path"></p></div></div>
+          <div class="panel form">
+            <label for="file-select">Fayl yoki o‘zgarishlar</label><select id="file-select"></select>
+            <div class="notice">AI review tanlangan kodni faol provayderga yuboradi.</div>
+            <div class="actions"><button class="outline" id="view-file">Ko‘rish</button><button class="primary" id="run-review">AI review</button></div>
+            <pre id="file-view" hidden></pre>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="history" hidden>
+        <div class="eyebrow">WORKSPACE</div><h1>Review tarixi</h1>
+        <p class="lead">Tekshiruv natijalarini oching.</p><div class="panel" id="history-list"></div>
+      </section>
+      <section class="page" id="models" hidden>
+        <div class="eyebrow">SOZLAMALAR</div><h1>AI modellari</h1>
+        <p class="lead">Provayderni ulang va mavjud model nomini tanlang.</p>
+        <form class="panel form" id="model-form">
+          <label for="provider">Provayder</label>
+          <select id="provider"><option>Gemini</option><option>Claude</option><option>OpenAI</option></select>
+          <label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="API kalitini kiriting">
+          <button type="button" class="outline" id="connect">Ulash va modellarni yuklash</button>
+          <label for="model-name">Model nomi</label><input id="model-name" list="model-options" placeholder="Model nomini tanlang yoki yozing" required>
+          <datalist id="model-options"></datalist>
+          <div class="notice">Kalit faqat mahalliy server ishlayotgan vaqt davomida xotirada turadi. Server qayta ochilsa, qayta ulang.</div>
+          <button class="primary">Faol modelni saqlash</button>
+        </form>
+        <div class="panel" id="connections"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="detail"><div class="dialog-head"><h2>Review natijasi</h2><button id="close-detail" class="outline">Yopish</button></div><pre id="detail-body"></pre><p id="dialog-message" role="status"></p><button id="publish" class="primary" hidden>GitHub’ga izoh yuborish</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>
